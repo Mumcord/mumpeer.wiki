@@ -26,6 +26,26 @@ api_secret_file = "/run/secrets/mumpeer_api_secret"
 - **Own certificate:** `cert_file` and `key_file` replace the generated identity. Every renewal
   changes the fingerprint users pinned, so prefer the generated one.
 
+## Allowed uses
+
+```toml
+[uses]
+images = true        # full-size image transfers
+files = true         # file transfers
+screen_share = true  # screen sharing
+```
+
+All three are optional and default to `true`, so a config without this section relays
+everything. Set a switch to `false` to keep that kind of traffic off your relay.
+
+What users see: the enabled uses are announced to Mumcord through the bot. For a disabled use,
+Mumcord does not try the relay. The matching control is disabled with a reason shown, for example
+the attach button when `files` is off. Direct connections between users are not affected.
+
+Under the hood the bot API enforces the same switches. `GET /v1/status` lists the enabled uses,
+and `POST /v1/pairs` refuses a disabled use with `403 use_not_allowed`. Details in the
+[Bot API](https://github.com/Mumcord/mumpeer/blob/main/docs/api.md).
+
 ## Limits
 
 ```toml

@@ -44,6 +44,7 @@ IP addresses, full certificate hashes, tokens, the secret, packet contents.
 - Manual status: `curl -H "Authorization: Bearer $SECRET" http://127.0.0.1:7480/v1/status`.
   Do not poll it automatically: every authenticated call counts as bot activity, and wrong
   secrets get the caller's address blocked.
+  The response includes `uses`, the enabled features from `[uses]`.
 - Load: `totals` and `dropped` in the log.
 
 ## Upgrading
