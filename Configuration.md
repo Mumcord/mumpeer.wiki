@@ -60,9 +60,45 @@ max_session_s = 0           # 0 = unlimited
 conn_per_ip_per_min = 20    # new connections per source address
 failed_per_ip_per_min = 10  # then the address is blocked for 10 minutes
 pairs_per_min = 120         # pairs the bot may create
+max_broadcasts = 4          # screen-share broadcasts at once; 0 = off
+max_viewers_per_broadcast = 25  # viewers per broadcast
+broadcast_in_mbit = 15      # sharer upload per broadcast
+broadcast_out_mbit = 300    # all copies of one broadcast; counts against total_mbit
 ```
 
 IPv6 sources are counted per /64. Set `total_mbit` below your uplink.
+
+## Broadcasts
+
+A **broadcast** is a screen share that one user shows to many people at once. Without it, the
+sharer would have to upload the picture once per viewer, which quickly exceeds a home
+connection. With a broadcast the sharer uploads **one** stream to your relay and the relay
+copies it to each admitted viewer, up to 25 by default. The sharer's upload stays the same no
+matter how many people watch; your relay's outgoing bandwidth carries the copies.
+
+Like pairs, broadcasts are created only by your bot, for users it knows, and end-to-end
+encryption still applies: the relay copies packets and cannot read them. Broadcasts live in
+memory only.
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `max_broadcasts` | 4 | Broadcasts at the same time. Above it the API answers `503 relay_full`. `0` turns broadcasts off. |
+| `max_viewers_per_broadcast` | 25 | Viewers per broadcast. The bot announces this number to clients; a broadcast never gets more, even if asked. |
+| `broadcast_in_mbit` | 15 | Upload the sharer may send per broadcast. |
+| `broadcast_out_mbit` | 300 | All copies of one broadcast together. Also counted against `total_mbit`. |
+
+Things to know:
+
+- Broadcasts do not count against `max_sessions` or `max_sessions_per_peer`.
+- Broadcasts need `screen_share = true` in `[uses]`. With `screen_share = false` or
+  `max_broadcasts = 0`, `GET /v1/status` has no `broadcast` field and Mumcord offers no
+  broadcast through your relay.
+- Size your uplink: one full broadcast at the defaults can send up to 300 Mbit/s out. Keep
+  `total_mbit` below what your server can really send, and lower `broadcast_out_mbit` or
+  `max_viewers_per_broadcast` if needed.
+- **Forwarding the video itself comes in a later release.** This version only manages
+  broadcasts and viewers (the bot API and the limits above); the relay does not copy video
+  yet.
 
 ## Environment
 
