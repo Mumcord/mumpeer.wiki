@@ -49,7 +49,7 @@ IP addresses, full certificate hashes, tokens, the secret, packet contents.
   broadcasts are possible (each off in `[uses]` or with a limit of 0). `media` (the media
   profile version) is present whenever `broadcast` is. `plugin_data` (with
   `max_kbps_per_sender`) is present unless `[uses] plugin_data = false`. `history` in `uses`
-  (next release) tells the bot that Mumcord clients and history bots may load chat history
+  (since 0.4.0) tells the bot that Mumcord clients and history bots may load chat history
   through the relay.
 - Load: `totals` and `dropped` in the log.
 
@@ -79,7 +79,7 @@ keys. Keep the data volume. Running sessions end and are set up again
 when needed; the bot re-announces after it sees the new `boot_id`.
 
 Releases: [GitHub releases](https://github.com/Mumcord/mumpeer/releases) and the image
-`ghcr.io/mumcord/mumpeer:<version>` (for example `0.3.0`). Each release has
+`ghcr.io/mumcord/mumpeer:<version>` (for example `0.4.0`). Each release has
 `mumpeer-<version>-linux-x86_64.tar.gz` and `…-linux-aarch64.tar.gz` (static binaries) with
 `SHA256SUMS`, plus a software bill of materials (SBOM, CycloneDX JSON) for each binary
 (`mumpeer-<version>-linux-<arch>.cdx.json`) and each image platform

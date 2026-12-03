@@ -15,7 +15,7 @@ connects to it. The relay bot joins the server as an ordinary registered user.
 
 No. Voice and live text chat always go through the Mumble server as before. The relay only carries
 Mumcord's peer-to-peer features: screen sharing, camera sharing, full-size images, files, plugin data
-and (next release) loading older chat history.
+and (since 0.4.0) loading older chat history.
 
 ## Can the operator see or record screen shares?
 
@@ -110,7 +110,7 @@ Yes, by default since 0.2.1, at the lowest priority and within its own limits. S
 
 ## Does the relay carry chat history?
 
-From the next release, yes (in `main` now): Mumcord 0.11 and newer load older chat messages from
+Since 0.4.0, yes: Mumcord 0.11 and newer load older chat messages from
 each other and from a history bot (`mumbot` with the `history` module) through the relay, with a
 pair of `use = history` (`hist` in Mumcord). It is on by default; `[uses] history = false` turns
 it off, and Mumcord then loads history the slower way over the Mumble server. Each history

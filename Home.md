@@ -11,7 +11,7 @@ connect to the relay, and it forwards their end-to-end encrypted packets to each
 - The **relay cannot read** what it forwards; it only sees encrypted bytes.
 - It is **not an open proxy**: it forwards only between two users your bot paired, or from a
   sharer to the viewers your bot admitted to a broadcast.
-- It is **actively maintained**: the current release is 0.3.0. See the
+- It is **actively maintained**: the current release is [0.4.0](https://github.com/Mumcord/mumpeer/releases/tag/v0.4.0). See the
   [changelog](https://github.com/Mumcord/mumpeer/blob/main/CHANGELOG.md) for what changed.
 
 ## Start here
